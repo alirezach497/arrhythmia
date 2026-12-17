@@ -18,8 +18,8 @@ const ASSETS_TO_CACHE = [
   './assets/fonts/vazirmatn.css',
   './assets/fonts/vazirmatn.ttf',
   './assets/js/script.js',
-  './assets/icon-192x192.png',
-  './assets/icon-512x512.png',
+  './assets/icons/icon-192x192.png',
+  './assets/icons/icon-512x512.png',
 ];
 
 // ========== مرحله نصب: کش کردن فایل‌ها ==========
