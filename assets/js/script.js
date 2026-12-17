@@ -101,7 +101,8 @@ function fmtVal(v, lang) {
 async function loadDefaultModel() {
   try {
     // ابتدا تلاش با fetch
-    const res = await fetch("../../model.json");
+    const href = location.href.endsWith('/') ? location.href : location.href + '/';
+    const res = await fetch(`${href}model.json`);
     if (res.ok) {
       MODEL = await res.json();
       console.log("✅ model.json از طریق fetch بارگذاری شد");
@@ -355,9 +356,11 @@ document.getElementById("langBtn").addEventListener("click", () => {
 /* ============================================================
    7) راه‌اندازی اولیه
    ============================================================ */
-(async function init() {
+(async function initApp(model_url) {
+  if (location.href.includes('index.html'))
+    location.replace(location.href.replace('index.html', ''))
   applyLanguage();
-  const ok = await loadDefaultModel();
+  const ok = await loadDefaultModel(model_url);
   if (ok) {
     document.getElementById("modelSection").classList.add("loaded");
     document.getElementById("modelStatus").textContent = t("modelDefault");
