@@ -6,7 +6,15 @@ import json
 import numpy as np
 
 # بارگذاری مدل
-bundle = joblib.load("arrhythmia_model.pkl")
+
+def get_bundle():
+    try:
+        return joblib.load("arrhythmia_model.pkl")
+    except FileNotFoundError as error:
+        print('❌', error)
+        exit()
+
+bundle = get_bundle()
 model = bundle["model"]
 scaler = bundle["scaler"]
 features = bundle["features"]
@@ -35,9 +43,9 @@ forest_json = {
 for est in model.estimators_:
     forest_json["estimators"].append(tree_to_dict(est))
 
-with open("model.json", "w", encoding="utf-8") as f:
+with open("../model.json", "w", encoding="utf-8") as f:
     json.dump(forest_json, f)
 
-print("✅ فایل model.json ساخته شد.")
-print("   تعداد درخت‌ها:", forest_json["n_estimators"])
-print("   حجم تقریبی فایل:", round(len(json.dumps(forest_json)) / 1024, 1), "کیلوبایت")
+print("✅ File model.json has been Created.")
+print("   Number of trees:", forest_json["n_estimators"])
+print("   Approximate file size:", round(len(json.dumps(forest_json)) / 1024, 1), "kb")

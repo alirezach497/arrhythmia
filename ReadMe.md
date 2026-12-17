@@ -1,9 +1,12 @@
-# 🫀 Arrhythmia Detection Web App | تشخیص آریتمی قلبی
+# 🫀 Arrhythmia Detection Web App | وب اپلیکیشن تشخیص آریتمی قلبی
 
 > **پروژه دانشگاهی** — درس آزمایشگاه هوش مصنوعی  
 > **نویسنده:** علیرضا چراغعلئی  
 > **مدرس:** استاد سیامک سلیمی 
 > **سال:** ۲۰۲۶ 
+
+![اسکرین شات وب اپلیکیشن](screenshot.png)
+
 
 یک وب‌اپلیکیشن ساده و واکنش‌گرا برای تشخیص آریتمی قلبی بر اساس **۸ ویژگی مهم قلبی** با استفاده از مدل **RandomForest** آموزش‌دیده در پایتون. مدل در مرورگر اجرا می‌شود و نیازی به سرور backend ندارد.
 
@@ -25,6 +28,7 @@
 - [دو زبانه](#-دو-زبانه)
 - [عیب‌یابی](#-عیبیابی)
 - [مجوز](#-مجوز)
+- [منابع](#-منابع)
 
 ---
 
@@ -45,16 +49,22 @@
 ## 📁 ساختار پروژه
 
 ```
-project/
-├── train.py                 # آموزش مدل با scikit-learn
-├── export_model.py          # تبدیل مدل به JSON برای مرورگر
-├── requirements.txt         # وابستگی‌های پایتون
-├── arrhythmia_dataset.xlsx  # دیتاست ورودی
-├── model.json               # مدل نهایی (برای وب)
-├── arrhythmia_model.pkl     # مدل پایتون (اختیاری)
-├── model_meta.json          # metadata (اختیاری)
-├── index.html               # وب‌اپلیکیشن
-└── README.md                # همین فایل
+├ assets/
+├── ...                    # فایل‌های مورد نیاز وب ‌اپلیکیشن
+├ project/
+├── train.py               # آموزش مدل با scikit-learn
+├── export_model.py        # تبدیل مدل به JSON برای مرورگر
+├── arrhythmia_dataset.csv # دیتاست ورودی
+├── arrhythmia_model.pkl   # مدل پایتون (اختیاری)
+├ model.json               # مدل نهایی (برای وب)
+├ model_meta.json          # metadata (اختیاری)
+├ index.html               # وب‌اپلیکیشن
+├ offline.html             # صفحه (آفلاین هستید)
+├ manifest.json            # اطلاعات وب اپلیکیشن
+├ sw.js                    # وب اپلیکیشن (service worker) سرویس ورکر
+├ screenshot.png           # اسکرین شات
+├ requirements.txt         # وابستگی‌های پایتون
+└ README.md                # همین فایل 
 ```
 
 ---
@@ -72,7 +82,7 @@ project/
 ### گام ۱: کلون یا دانلود پروژه
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/alirezach497/arrhythmia.git
 cd project
 ```
 
@@ -125,8 +135,11 @@ python -c "import pandas, sklearn, numpy, joblib; print('OK')"
 ## 🧠 آموزش مدل (Train)
 
 ### گام ۱: قرار دادن دیتاست
-
-فایل دیتاست (`arrhythmia_dataset.xlsx`) را در کنار `train.py` قرار دهید.
+وارد پوشه `project` شوید.
+```bash
+cd ./project
+```
+مطمئن باشید که فایل `arrhythmia_dataset.csv` در کنار پوشه `project` وجود داشته باشد.
 
 ### گام ۲: اجرای اسکریپت آموزش
 
@@ -138,29 +151,39 @@ python train.py
 
 ```
 ============================================================
-دیتاست بارگذاری شد.
-تعداد کل ردیف‌ها: 175
+Dataset is uploaded .
+Total number of rows : 5000
 ============================================================
-ویژگی‌های استفاده‌شده (8 مورد): ['heart_rate', 'pr_interval', ...]
-تعداد ردیف‌های معتبر: 175
-توزیع کلاس arrhythmia:
- 0    88
- 1    87
-Name: arrhythmia, dtype: int64
+Features used (8 items): ['heart_rate', 'pr_interval', 'qrs_duration', 'qt_interval', 'rr_variability', 'st_elevation', 't_wave_inversion', 'lf_hf_ratio']
+Number of valid rows: 5000
+Class distribution arrhythmia:
+ arrhythmia
+0    2992
+1    2008
+Name: count, dtype: int64
 
-Train: 140 | Test: 35
+Train: 4000 | Test: 1000
 
 ============================================================
-نتیجه ارزیابی روی داده تست:
-Accuracy: 0.8xxx
+Evaluation result on the test data:
+Accuracy: 0.74
 
 Classification Report:
-...
+
+              precision    recall  f1-score   support
+
+           0     0.7708    0.8043    0.7872       598
+           1     0.6888    0.6443    0.6658       402
+
+    accuracy                         0.7400      1000
+   macro avg     0.7298    0.7243    0.7265      1000
+weighted avg     0.7379    0.7400    0.7384      1000
+
 ============================================================
 
-✅ فایل‌های خروجی ساخته شدند:
-   - arrhythmia_model.pkl
-   - model_meta.json
+✅ Output files have been created.
+   - arrhythmia_model.pkl (Model + Normalizer + Feature List)
+   - model_meta.json       (Information for use in JavaScript()
 ```
 
 ### گام ۳: تبدیل مدل به JSON برای مرورگر
@@ -172,9 +195,9 @@ python export_model.py
 خروجی:
 
 ```
-✅ فایل model.json ساخته شد.
-   تعداد درخت‌ها: 200
-   حجم تقریبی فایل: 250.3 کیلوبایت
+✅ File model.json has been Created.
+   Number of trees: 200
+   Approximate file size: 2437.9 kb
 ```
 
 > 💡 اگر حجم `model.json` زیاد بود، در `train.py` مقدار `n_estimators=200` را به `50` کاهش دهید و دوباره اجرا کنید.
@@ -185,7 +208,11 @@ python export_model.py
 
 ### روش ۱: سرور محلی پایتون (توصیه‌شده)
 
-در پوشه پروژه (که `index.html` و `model.json` در آن هستند) اجرا کنید:
+
+
+در پوشه `Project` (که `index.html` در آن هستند) اجرا کنید:
+
+برای اجرای وب اپلیکیشن اگر هنوز در پوشه `project` هستید دستور زیر را وارد نمایید و مطمئن باشید فایل `index.html` در پوشه فعلی وجود داشته باشد.
 
 ```bash
 python -m http.server 8000
@@ -231,7 +258,7 @@ const DEFAULT_MODEL_JSON = { /* محتوای کامل model.json */ };
    - توصیه پزشکی
 4. **تعویض زبان** — دکمه `EN / فا` در گوشه بالا
 5. **بارگذاری مدل جدید** (اختیاری) — از بخش بالای صفحه
-
+5. **نصب وب اپلیکیشن** (اختیاری) — اجرای وب اپلیکیشن بدون نیاز به مرورگر و اینترنت
 ---
 
 ## 📊 ۸ ویژگی مهم
@@ -257,7 +284,7 @@ const DEFAULT_MODEL_JSON = { /* محتوای کامل model.json */ };
 | ⚠️ **مرزی** | ۳۰٪ ≤ احتمال < ۷۰٪ | نارنجی | نیاز به بررسی |
 | 🚨 **پرخطر** | احتمال ≥ ۷۰٪ | قرمز | نیاز به مراجعه فوری |
 
-> آستانه‌ها در `index.html` قابل تغییر هستند (تابع `renderResult`).
+> آستانه‌ها در فایل `script.js` داخل پوشه `js` قابل تغییر هستند (تابع `renderResult`).
 
 ---
 
@@ -270,7 +297,6 @@ const DEFAULT_MODEL_JSON = { /* محتوای کامل model.json */ };
 - جهت صفحه (`dir`) به‌صورت خودکار عوض می‌شود
 - همه متن‌ها ترجمه می‌شوند
 - اعداد به فارسی/انگلیسی تبدیل می‌شوند
-
 ---
 
 ## 🛠 عیب‌یابی
@@ -290,9 +316,9 @@ source venv/bin/activate   # Linux/macOS
 pip install -r requirements.txt
 ```
 
-### مشکل: `FileNotFoundError: arrhythmia_dataset.xlsx`
+### مشکل: `❌ [Errno 2] No such file or directory: 'arrhythmia_dataset.csv'`
 
-**راه‌حل:** مطمئن شوید فایل دیتاست در کنار `train.py` قرار دارد.
+**راه‌حل:** مطمئن شوید فایل دیتاست (`arrhytmia_dataset.csv`) در کنار `train.py` قرار دارد.
 
 ### مشکل: مدل در مرورگر بارگذاری نمی‌شود
 
@@ -334,15 +360,17 @@ pip install -r requirements.txt
 
 ---
 
-## 👤 نویسنده
+## 👤 نویسنده 
 
 **علیرضا چراغعلی**  
 پروژه دانشگاهی — ۲۰۲۶
 
 ---
 
-## 🙏 تشکر
+## 🙏 با تشکر
+- بازدید کنندگان پروژه
 
+## 📚 منابع
 - دیتاست: Arrhythmia Dataset
 - فونت: [Vazirmatn](https://github.com/rastikerdar/vazirmatn)
 - کتابخانه‌ها: scikit-learn, pandas, numpy
