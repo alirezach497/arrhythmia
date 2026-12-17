@@ -14,13 +14,12 @@ const ASSETS_TO_CACHE = [
   './manifest.json',
   './model.json',
 
-  './favicon.ico',
-
-  './css/style.css',
-  './fonts/vazirmatn.css',
-  './fonts/vazirmatn.ttf',
-
-  './js/script.js',
+  './assets/css/style.css',
+  './assets/fonts/vazirmatn.css',
+  './assets/fonts/vazirmatn.ttf',
+  './assets/js/script.js',
+  './assets/icon-192x192.png',
+  './assets/icon-512x512.png',
 ];
 
 // ========== مرحله نصب: کش کردن فایل‌ها ==========
