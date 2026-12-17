@@ -372,5 +372,5 @@ pip install -r requirements.txt
 
 ## 📚 منابع
 - دیتاست: Arrhythmia Dataset
-- فونت: [Vazirmatn](https://github.com/rastikerdar/vazirmatn)
+- فونت: Vazirmatn
 - کتابخانه‌ها: scikit-learn, pandas, numpy
