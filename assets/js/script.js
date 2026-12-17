@@ -101,7 +101,7 @@ function fmtVal(v, lang) {
 async function loadDefaultModel() {
   try {
     // ابتدا تلاش با fetch
-    const res = await fetch("/model.json");
+    const res = await fetch("../../model.json");
     if (res.ok) {
       MODEL = await res.json();
       console.log("✅ model.json از طریق fetch بارگذاری شد");
