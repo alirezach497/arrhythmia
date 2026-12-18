@@ -27,6 +27,7 @@ const I18N = {
     adviceHigh: "احتمال آریتمی بالا است. توصیه: مراجعه فوری به متخصص قلب.",
     disclaimer: "⚠️ این برنامه صرفاً یک <strong>پروژه دانشگاهی</strong> برای درس آزمایشگاه هوش مصنوعی است و <strong>جایگزین تشخیص پزشک</strong> نیست. لطفاً برای تشخیص دقیق به متخصص قلب مراجعه کنید.",
     author: "علیرضا چراغعلی",
+    github_title: "مخزن برنامه در گیت‌هاب",
     year: "تولید ۲۰۲۶",
     features: {
       heart_rate: "ضربان قلب",
@@ -38,6 +39,7 @@ const I18N = {
       t_wave_inversion: "معکوس شدن موج T",
       lf_hf_ratio: "نسبت LF/HF",
     },
+    
   },
   en: {
     title: "🫀 Arrhythmia Detection",
@@ -55,6 +57,7 @@ const I18N = {
     adviceHigh: "High arrhythmia probability. Recommendation: immediate cardiology visit.",
     disclaimer: "⚠️ This application is a <strong>university project</strong> for the Artificial Intelligence Laboratory course and is <strong>not a substitute for medical diagnosis</strong>. Please consult a cardiologist for accurate diagnosis.",
     author: "Alireza Cheraghali",
+    github_title: "My repository on GitHub",
     year: "Produced 2026",
     features: {
       heart_rate: "Heart Rate",

@@ -24,20 +24,5 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
-  "shortcuts": [
-    {
-      "name": "تشخیص آریتمی",
-      "short_name": "تشخیص",
-      "description": "باز کردن مستقیم صفحه تشخیص",
-      "url": "./index.html",
-      "icons": [
-        {
-          "src": "./assets/icons/icon-192x192.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
-    }
   ]
 }
